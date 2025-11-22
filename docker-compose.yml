@@ -1,0 +1,15 @@
+services:
+  switcher-relay:
+    build: .
+    container_name: switcher-relay
+    network_mode: host
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      - PYTHONUNBUFFERED=1
+      - HA_IP=192.168.1.2
+      - SWITCHER_IP=192.168.2.3
+      - INTERFACE=eth0
+      - UDP_PORTS=10002,10003,20002,20003
